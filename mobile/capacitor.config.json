@@ -1,0 +1,16 @@
+{
+  "appId": "com.gghospital.porterdesk",
+  "appName": "Patient Shifter",
+  "webDir": "www",
+  "server": {
+    "url": "http://172.16.4.61:5000",
+    "cleartext": true,
+    "errorPath": "index.html",
+    "androidScheme": "http"
+  },
+  "android": { "allowMixedContent": true },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#0a2540" },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#0a2540" }
+  }
+}
