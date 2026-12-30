@@ -31,9 +31,10 @@ export const env = {
     database: required('DB_NAME'),
     // MySQL 8 sends its public key during sign-in. Only accept that from this machine;
     // for a remote server set DB_SSL=true (DB_SSL_CA can name a CA certificate file).
+    // Without TLS, DB_ALLOW_PUBLIC_KEY=true accepts that risk on a trusted private network.
     ...(process.env.DB_SSL === 'true'
       ? { ssl: process.env.DB_SSL_CA ? { ca: readFileSync(process.env.DB_SSL_CA) } : {} }
-      : { allowPublicKeyRetrieval: dbIsLocal }),
+      : { allowPublicKeyRetrieval: dbIsLocal || process.env.DB_ALLOW_PUBLIC_KEY === 'true' }),
   },
   jwtSecret: required('JWT_SECRET'),
   sessionHours: Number(process.env.SESSION_HOURS || 8760),
