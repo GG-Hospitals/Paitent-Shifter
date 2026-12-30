@@ -17,7 +17,7 @@ def trivyCmd() {
   def local = sh(returnStatus: true, script: 'command -v trivy >/dev/null 2>&1') == 0
   return local
     ? 'trivy'
-    : "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v ${env.WORKSPACE}:/workspace -w /workspace aquasec/trivy:latest"
+    : "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v \"${env.WORKSPACE}\":/workspace -w /workspace aquasec/trivy:latest"
 }
 
 pipeline {
@@ -448,7 +448,7 @@ pipeline {
               withEnv(["GP_REPO=${env.IMAGE_APP}", "GP_TAG=${env.GITOPS_IMAGE_TAG}"]) {
                 sh '''
                   set -eu
-                  export GIT_SSH_COMMAND="ssh -i ${GITOPS_SSH_KEY} -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
+                  export GIT_SSH_COMMAND="ssh -i '${GITOPS_SSH_KEY}' -o IdentitiesOnly=yes -o StrictHostKeyChecking=no"
                   git clone --branch "${GITOPS_BRANCH}" "${GITOPS_REPO}" .
                   git config user.email "ci@jenkins"
                   git config user.name "Jenkins CI"
@@ -480,7 +480,7 @@ pipeline {
                     set -eu
                     git add "${GITOPS_VALUES}"
                     git commit -m "Deploy patient-shifter ${GP_TAG}"
-                    GIT_SSH_COMMAND="ssh -i ${GITOPS_SSH_KEY} -o IdentitiesOnly=yes -o StrictHostKeyChecking=no" git push origin "${GITOPS_BRANCH}"
+                    GIT_SSH_COMMAND="ssh -i '${GITOPS_SSH_KEY}' -o IdentitiesOnly=yes -o StrictHostKeyChecking=no" git push origin "${GITOPS_BRANCH}"
                   '''
                   echo "SUCCESS: GitOps repository updated to ${env.GITOPS_IMAGE_TAG}"
                   echo "Argo CD will sync it to k3s — the app will be at http://${env.K3S_NODE_IP}:3035"
